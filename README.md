@@ -2,24 +2,40 @@
 
 AirStrings turns a webcam into a string instrument you can build while you play. Pinch with both hands, stretch them apart, and release to leave a string hanging in the air. Pluck it with one hand and move its endpoint with the other to bend a note while it rings.
 
+**[Play AirStrings in your browser](https://venktesharma-hue.github.io/AirStrings/)**
+
 ![Six glowing strings being strummed, followed by an endpoint being dragged to change its pitch](./src/assets/strum-demo.gif)
 
 *The camera-free pointer demo uses the same strings and synthesizer as hand tracking. This preview is silent.*
 
 ## Quick start
 
-From the folder containing `index.html`, start a local server with Python 3.
-
-```sh
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-On Windows, you can use `py` in place of `python`. Open the studio and select a playing mode. [Launch AirStrings on localhost](http://127.0.0.1:8000/)
+Open the live studio on your phone or computer and choose a playing mode. You can send the same link to a friend.
 
 - **Start Camera & Audio** opens the mirrored webcam view. Allow camera access, bring both hands into frame, and pinch to create your first string.
 - **Try the demo** opens a six-string instrument. Sweep the pointer or swipe on a touchscreen to play. Drag a ring to tune a string. With a mouse, Shift-drag to add another. After clearing the stage, a regular drag also creates a string.
 
 Use a browser with WebGL and Web Audio. Camera and audio permissions work on localhost or HTTPS. The repository includes the hand model, WebAssembly runtime, and fonts, so the studio can run offline from a local server. Camera frames stay on the device, and all sound is synthesized in the browser.
+
+### Run a downloaded copy
+
+1. Download and extract the project on a computer with Python 3 installed. [Download the source ZIP](https://github.com/venktesharma-hue/AirStrings/archive/refs/heads/main.zip)
+2. Open a terminal in the extracted folder containing `index.html`. On Windows, you can open that folder in File Explorer, type `cmd` in its address bar, and press Enter.
+3. Start the local server with the command for your system.
+
+   **Windows**
+
+   ```sh
+   python -m http.server 8000 --bind 127.0.0.1
+   ```
+
+   **macOS or Linux**
+
+   ```sh
+   python3 -m http.server 8000 --bind 127.0.0.1
+   ```
+
+4. Keep the terminal open and visit the studio on the same computer. Press Ctrl+C in the terminal when you finish. [Open the local studio](http://127.0.0.1:8000/)
 
 ## Play with your hands
 
@@ -73,6 +89,8 @@ The tests cover early pinch releases, tracking loss, fast strums, tuning during 
 </details>
 
 ## Deploy to GitHub Pages
+
+The live AirStrings site publishes from the root of the `gh-pages` branch. To release an update, merge the changes from `main` into `gh-pages` and push that branch. To publish your own fork directly from `main`, use the settings below.
 
 1. Open **Settings → Pages** in your copy of this repository.
 2. Select **Deploy from a branch**, choose **main** and **/(root)**, then select **Save**.
