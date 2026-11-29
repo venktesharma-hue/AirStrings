@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AirStrings rendering check</title>
+<h1>Performance view check</h1>
+<canvas id="scene" aria-label="Generated camera image and six strings"></canvas>
+<p id="result" role="status">Checking the displayed pixels…</p>
+<script type="module">
+  import { InstrumentRenderer, StringEngine } from "../src/stringEngine.js";
+  import { projectPoint } from "../src/handTracker.js";
+
+  const scene = document.querySelector("#scene"), result = document.querySelector("#result");
+  const renderer = new InstrumentRenderer(scene);
+  const engine = new StringEngine({ tune() {}, pluck() {}, damp() {} });
+  const feed = document.createElement("canvas"), video = document.createElement("video");
+  feed.width = 480; feed.height = 240;
+  const camera = feed.getContext("2d");
+  let rightColor = [28, 112, 92], timer;
+
+  function require(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+  function paintFeed() {
+    camera.fillStyle = "rgb(132,40,66)"; camera.fillRect(0, 0, 240, 240);
+    camera.fillStyle = "rgb(" + rightColor.join(",") + ")"; camera.fillRect(240, 0, 240, 240);
+    camera.fillStyle = "rgb(220,174,42)"; camera.fillRect(155, 0, 10, 240);
+  }
+  function size(width, height) {
+    engine.resize(width, height); renderer.resize(width, height, 1.75);
+    scene.style.width = width + "px"; scene.style.height = height + "px";
+  }
+  const paint = time => renderer.draw(engine, [], false, time, null, video);
+  function pixel(x, y) {
+    return renderer.ctx.getImageData(Math.floor(x * scene.width / engine.width),
+      Math.floor(y * scene.height / engine.height), 1, 1).data;
+  }
+  function matches(sample, rgb) {
+    return sample[3] === 255 && rgb.every((v, i) => Math.abs(sample[i] - v) < 18);
+  }
+  function verifyCamera() {
+    require(matches(pixel(engine.width * 0.12, 12), rightColor), "Missing or unmirrored camera frame.");
+    require(matches(pixel(engine.width * 0.68, 12), [132, 40, 66]), "Missing opposite side of the camera.");
+    const mark = projectPoint({ x: 160 / 480, y: 0.5 },
+      { width: engine.width, height: engine.height, videoWidth: feed.width, videoHeight: feed.height });
+    require(matches(pixel(mark.x, 12), [220, 174, 42]), "Camera crop differs from landmark projection.");
+  }
+  function verifyWires(skip) {
+    for (const s of engine.strings) {
+      if (s === skip) continue;
+      const x = (s.a.x + s.b.x) / 2;
+      const visible = [-1, -0.5, 0, 0.5, 1].some(dy => {
+        const [r, g, b, a] = pixel(x, s.a.y + dy);
+        return a === 255 && r > 205 && g > 195 && b > 145;
+      });
+      require(visible, "Resting string " + s.id + " disappeared.");
+    }
+  }
+  async function waitForFrame(check) {
+    const deadline = performance.now() + 4000;
+    while (performance.now() < deadline) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      paint(performance.now());
+      if (check()) return;
+    }
+    throw new Error("A new camera frame did not reach the display.");
+  }
+
+  try {
+    size(320, 240); paintFeed();
+    video.muted = true; video.playsInline = true;
+    video.srcObject = feed.captureStream(30);
+    timer = setInterval(paintFeed, 33);
+    await video.play();
+    for (let i = 0; i < 6; i++) engine.add({ x: 30, y: 38 + i * 30 }, { x: 285, y: 38 + i * 30 });
+    await waitForFrame(() => matches(pixel(34, 12), rightColor));
+    verifyCamera(); verifyWires();
+
+    const played = engine.strings[2], t = performance.now();
+    engine.pluck(played, { x: (played.a.x + played.b.x) / 2, y: played.a.y, u: 0.5 }, 1, t);
+    paint(t + 20); verifyCamera(); verifyWires(played);
+    engine.advance(t + 1600, 1.6);
+    paint(t + 1600); verifyWires();
+
+    rightColor = [44, 70, 154];
+    await waitForFrame(() => matches(pixel(34, 12), rightColor));
+    size(257, 333); paint(performance.now()); verifyCamera(); verifyWires();
+    // A temporarily unavailable decoder must retain the last usable background.
+    renderer.draw(engine, [], false, performance.now(), null, { readyState: 1 });
+    verifyCamera(); verifyWires();
+    result.dataset.outcome = "pass";
+    result.textContent = "Passed. Camera motion, mirror and crop, six resting strings, pluck decay, and resize.";
+  } catch (error) {
+    result.dataset.outcome = "fail";
+    result.textContent = "Failed. " + error.message;
+    console.error(error);
+  } finally {
+    clearInterval(timer);
+    for (const track of video.srcObject?.getTracks() ?? []) track.stop();
+    video.srcObject = null;
+    renderer.clearCamera();
+  }
+</script>
+</html>
