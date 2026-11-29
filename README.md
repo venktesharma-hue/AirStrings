@@ -2,7 +2,7 @@
 
 AirStrings turns a webcam into a string instrument you can build while you play. Pinch with both hands, stretch them apart, and release to leave a string hanging in the air. Pluck it with one hand and move its endpoint with the other to bend a note while it rings.
 
-![Six glowing strings being strummed, followed by an endpoint being dragged to change its pitch](./assets/strum-demo.gif)
+![Six glowing strings being strummed, followed by an endpoint being dragged to change its pitch](./src/assets/strum-demo.gif)
 
 *The camera-free pointer demo uses the same strings and synthesizer as hand tracking. This preview is silent.*
 
@@ -44,11 +44,16 @@ During camera play, **Controls** opens the floating toolbar. **Stop** releases t
 <details>
 <summary>View the studio and gesture guide</summary>
 
-![AirStrings studio with the camera launch button, pitch controls, audio monitor, and illustrated gesture guide](./assets/studio-preview.webp)
+![AirStrings studio with the camera launch button, pitch controls, audio monitor, and illustrated gesture guide](./src/assets/studio-preview.webp)
 
 </details>
 
-## How it works
+## Project layout
+
+`index.html` opens the studio, and `style.css` styles it. All JavaScript, artwork, tests, and bundled dependencies live in `src/`. To change how the instrument plays, start with [src/stringEngine.js](./src/stringEngine.js).
+
+<details>
+<summary>How the instrument works and how to run its tests</summary>
 
 | Component | Implementation |
 | --- | --- |
@@ -57,28 +62,29 @@ During camera play, **Controls** opens the floating toolbar. **Stop** releases t
 | Strings and graphics | `src/stringEngine.js` intersects each fingertip’s movement segment with every string. A 120 ms cooldown applies independently to each finger and string. Canvas 2D combines the mirrored video, resting strings, pinned vibration waves, and sparks at the exact crossing. |
 | Sound | `src/audioEngine.js` and `src/pluckProcessor.js` implement polyphonic Karplus–Strong synthesis. A filtered noise burst circulates through a fractional delay line. Moving an endpoint retunes sounding notes. Stereo reverb, a compressor, and a soft limiter handle overlapping plucks. |
 
-## Deploy to GitHub Pages
-
-1. Commit the project to the root of your repository on `main`. Include `.nojekyll`, `assets/`, and `vendor/`.
-2. Open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose **main** and **/(root)**, then select **Save**.
-4. After deployment, select **Visit site** and allow camera access on the HTTPS page.
-
-GitHub Pages serves the project directly. Relative asset paths support repository subdirectories. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
-## Verification
-
 Run the gesture and synthesis tests from the repository root with Node.js 24.
 
 ```sh
 node --test
 ```
 
-The tests cover early pinch releases, tracking loss, fast strums, tuning during a pluck, and the pitch and decay of the audio processor. With the local server running, the browser check samples the displayed pixels to verify camera motion, mirrored cropping, and string visibility through plucks and resizing. [Run the local rendering check](http://127.0.0.1:8000/tests/rendering.html)
+The tests cover early pinch releases, tracking loss, fast strums, tuning during a pluck, and the pitch and decay of the audio processor. With the local server running, the browser check samples the displayed pixels to verify camera motion, mirrored cropping, and string visibility through plucks and resizing. [Run the local rendering check](http://127.0.0.1:8000/src/tests/rendering.html)
+
+</details>
+
+## Deploy to GitHub Pages
+
+1. Open **Settings → Pages** in your copy of this repository.
+2. Select **Deploy from a branch**, choose **main** and **/(root)**, then select **Save**.
+3. After deployment, select **Visit site** to open the instrument over HTTPS.
+
+GitHub Pages serves the files directly. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Troubleshooting
 
 - **Camera blocked or busy.** Allow the camera in the browser’s site settings, close any app holding the device, and choose **Retry Camera & Audio**. You can also play the pointer demo.
 - **Audio paused.** Open **Controls** and choose **Enable audio** to resume playback.
 
-Bundled model, runtime, font licenses, and artwork credits are documented separately. [Third-party notices and asset credits](./THIRD_PARTY.md)
+## License
+
+The original AirStrings code is available under the MIT License. The bundled MediaPipe runtime and model use Apache 2.0, and the fonts use the SIL Open Font License 1.1. [MIT license](./LICENSE) · [Third-party notices and asset credits](./src/vendor/README.md)

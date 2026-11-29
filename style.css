@@ -1,5 +1,5 @@
-@font-face{font-family:"Bricolage Grotesque";src:url("./assets/fonts/bricolage-grotesque.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
-@font-face{font-family:"DM Sans";src:url("./assets/fonts/dm-sans.woff2") format("woff2");font-style:normal;font-weight:400 750;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("./src/vendor/fonts/bricolage-grotesque.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("./src/vendor/fonts/dm-sans.woff2") format("woff2");font-style:normal;font-weight:400 750;font-display:swap}
 :root {
   color-scheme: dark;
   --bg: #101210;
@@ -48,7 +48,7 @@ h1 { font: 625 clamp(34px, 3.15vw, 49px)/1.02 var(--display); letter-spacing: -.
 .stage-panel { min-width: 0; overflow: hidden; display: flex; flex-direction: column; }
 .stage { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(330px, 45vh, 510px); flex: 1; background: #0c1510; }
 .stage::before, .stage::after { position: absolute; content: ""; inset: 0; z-index: -1; }
-.stage::before { background: url("./assets/instrument.webp") center 48% / cover no-repeat; }
+.stage::before { background: url("./src/assets/instrument.webp") center 48% / cover no-repeat; }
 .stage::after { background: linear-gradient(90deg, rgb(4 14 9 / 71%) 0%, rgb(5 15 10 / 45%) 30%, transparent 65%); }
 .stage video, #instrument { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stage video { object-fit: cover; transform: scaleX(-1); visibility: hidden; }

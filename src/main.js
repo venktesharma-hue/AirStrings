@@ -329,7 +329,7 @@ document.addEventListener("fullscreenchange", () => {
   const full = Boolean(document.fullscreenElement);
   fullscreen.title = full ? "Exit fullscreen" : "Enter fullscreen";
   fullscreen.setAttribute("aria-label", fullscreen.title);
-  $("screen-icon").setAttribute("href", "./assets/icons.svg#" + (full ? "contract" : "expand"));
+  $("screen-icon").setAttribute("href", "./src/assets/icons.svg#" + (full ? "contract" : "expand"));
   sizeStage();
 });
 

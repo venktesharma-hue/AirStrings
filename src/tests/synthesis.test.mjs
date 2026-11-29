@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
-const source = readFileSync(new URL("../src/pluckProcessor.js", import.meta.url), "utf8");
+const source = readFileSync(new URL("../pluckProcessor.js", import.meta.url), "utf8");
 const sampleRate = 48000;
 function instrument() {
   let Processor, seed = 214748;

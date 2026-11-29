@@ -2,17 +2,17 @@
 
 ## MediaPipe
 
-The JavaScript runtime and both WASM loader/binary pairs in `vendor/mediapipe` come from Google’s `@mediapipe/tasks-vision` release 0.10.32. Their Apache License 2.0 text is included. [Pinned distribution](https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/) · [License](./licenses/mediapipe.txt)
+The JavaScript runtime and both WebAssembly loader/binary pairs in `mediapipe/` come from Google’s `@mediapipe/tasks-vision` release 0.10.32. They are distributed under Apache License 2.0. [Pinned distribution](https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/) · [License](./mediapipe/LICENSE)
 
 The bundled hand task is Google’s float16 model, version 1, containing the palm detector and landmark estimator. SHA-256 for `hand_landmarker.task` is `fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1`. [Model download](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task) · [Hand Landmarker documentation](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) · [Model card and license](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Hand%20Tracking%20%28Lite_Full%29%20with%20Fairness%20Oct%202021.pdf)
 
 ## Typography
 
-The locally bundled Latin variable fonts are Bricolage Grotesque and DM Sans from Google Fonts, distributed under SIL Open Font License 1.1. [Bricolage Grotesque license](./licenses/bricolage-grotesque.txt) · [DM Sans license](./licenses/dm-sans.txt)
+The locally bundled Latin variable fonts are Bricolage Grotesque and DM Sans from Google Fonts, distributed under SIL Open Font License 1.1. [Bricolage Grotesque license](./fonts/bricolage-grotesque-OFL.txt) · [DM Sans license](./fonts/dm-sans-OFL.txt)
 
 ## Camera-off illustration
 
-The artwork in `assets/instrument.webp` was created for AirStrings with the built-in ImageGen tool. The README screenshot shows the running studio, and its animation was recorded in the camera-free pointer demo. [Illustration](./assets/instrument.webp)
+The studio illustration was created for AirStrings with ImageGen. The README screenshot shows the running studio, and its animation was recorded in the camera-free pointer demo. [Illustration](../assets/instrument.webp)
 
 <details>
 <summary>Illustration prompt</summary>

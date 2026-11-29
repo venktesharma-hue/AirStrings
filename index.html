@@ -6,30 +6,30 @@
   <meta name="theme-color" content="#101210">
   <meta name="description" content="Build and play a virtual harp with hand gestures, a webcam, and real-time plucked-string synthesis.">
   <title>AirStrings — Instrument studio</title>
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="./src/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./src/vendor/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./src/main.js"></script>
 </head>
 <body data-mode="standby">
   <header class="app-header">
     <div class="brand" aria-label="AirStrings">
-      <img src="./assets/mark.svg" width="38" height="38" alt="">
+      <img src="./src/assets/mark.svg" width="38" height="38" alt="">
       <span>AirStrings</span>
     </div>
     <span class="brand-description">Gesture instrument</span>
     <div class="header-actions">
       <div id="camera-state" class="device-state"><span class="status-dot"></span><span id="camera-label">Camera off</span></div>
-      <button type="button" id="stop-camera" class="header-button live-only" aria-label="Stop camera and audio"><svg class="icon"><use href="./assets/icons.svg#stop"/></svg><span>Stop</span></button>
-      <button type="button" id="show-controls" class="header-button live-only" aria-label="Instrument controls" aria-controls="control-panel" aria-expanded="false"><svg class="icon"><use href="./assets/icons.svg#sliders"/></svg><span>Controls</span></button>
-      <button type="button" id="fullscreen" class="icon-button" aria-label="Enter fullscreen" title="Enter fullscreen"><svg class="icon"><use id="screen-icon" href="./assets/icons.svg#expand"/></svg></button>
+      <button type="button" id="stop-camera" class="header-button live-only" aria-label="Stop camera and audio"><svg class="icon"><use href="./src/assets/icons.svg#stop"/></svg><span>Stop</span></button>
+      <button type="button" id="show-controls" class="header-button live-only" aria-label="Instrument controls" aria-controls="control-panel" aria-expanded="false"><svg class="icon"><use href="./src/assets/icons.svg#sliders"/></svg><span>Controls</span></button>
+      <button type="button" id="fullscreen" class="icon-button" aria-label="Enter fullscreen" title="Enter fullscreen"><svg class="icon"><use id="screen-icon" href="./src/assets/icons.svg#expand"/></svg></button>
     </div>
   </header>
 
   <main class="workspace">
     <div class="workspace-heading">
       <h1>Instrument studio</h1>
-      <span class="local-label"><svg class="icon"><use href="./assets/icons.svg#chip"/></svg>On-device processing</span>
+      <span class="local-label"><svg class="icon"><use href="./src/assets/icons.svg#chip"/></svg>On-device processing</span>
     </div>
     <div class="studio-grid">
       <section class="stage-panel" aria-label="Performance space">
@@ -37,29 +37,29 @@
           <video id="camera" autoplay muted playsinline disablepictureinpicture aria-label="Mirrored camera view"></video>
           <canvas id="instrument" aria-label="Mirrored performance view with suspended strings and tracked hands"></canvas>
           <div class="stage-chrome">
-            <span class="view-label"><svg class="icon"><use href="./assets/icons.svg#viewfinder"/></svg><span id="view-name">Performance view</span></span>
-            <button type="button" id="exit-demo" class="stage-action" hidden><svg class="icon"><use href="./assets/icons.svg#close"/></svg>Exit demo</button>
+            <span class="view-label"><svg class="icon"><use href="./src/assets/icons.svg#viewfinder"/></svg><span id="view-name">Performance view</span></span>
+            <button type="button" id="exit-demo" class="stage-action" hidden><svg class="icon"><use href="./src/assets/icons.svg#close"/></svg>Exit demo</button>
             <button type="button" id="cancel-start" class="stage-action" hidden>Cancel</button>
           </div>
           <div class="launch" id="launch">
             <h2>Play the <em>air.</em></h2>
             <p id="launch-copy">Shape strings with your hands.<br>Turn movement into music.</p>
-            <button type="button" class="primary-button" id="start-camera"><svg class="icon"><use href="./assets/icons.svg#camera"/></svg><span>Start Camera &amp; Audio</span></button>
-            <button type="button" class="demo-button" id="try-demo"><svg class="icon"><use href="./assets/icons.svg#play"/></svg>Try the demo</button>
+            <button type="button" class="primary-button" id="start-camera"><svg class="icon"><use href="./src/assets/icons.svg#camera"/></svg><span>Start Camera &amp; Audio</span></button>
+            <button type="button" class="demo-button" id="try-demo"><svg class="icon"><use href="./src/assets/icons.svg#play"/></svg>Try the demo</button>
           </div>
           <span class="register tl" aria-hidden="true"></span><span class="register tr" aria-hidden="true"></span>
           <span class="register bl" aria-hidden="true"></span><span class="register br" aria-hidden="true"></span>
           <span id="stage-hint" class="stage-hint" hidden></span>
         </div>
         <div class="readouts">
-          <span><svg class="icon"><use href="./assets/icons.svg#strings"/></svg>Strings <b id="string-count">00</b></span>
-          <span><svg class="icon"><use href="./assets/icons.svg#hand"/></svg>Hands <b id="hand-count">0 / 2</b></span>
-          <span class="fps"><svg class="icon"><use href="./assets/icons.svg#activity"/></svg><b id="fps">—</b> FPS</span>
+          <span><svg class="icon"><use href="./src/assets/icons.svg#strings"/></svg>Strings <b id="string-count">00</b></span>
+          <span><svg class="icon"><use href="./src/assets/icons.svg#hand"/></svg>Hands <b id="hand-count">0 / 2</b></span>
+          <span class="fps"><svg class="icon"><use href="./src/assets/icons.svg#activity"/></svg><b id="fps">—</b> FPS</span>
         </div>
       </section>
 
       <aside id="control-panel" class="control-panel" aria-labelledby="controls-title">
-        <div class="panel-title"><svg class="icon"><use href="./assets/icons.svg#sliders"/></svg><h2 id="controls-title">Controls</h2><button type="button" class="icon-button live-only" id="close-controls" aria-label="Close controls"><svg class="icon"><use href="./assets/icons.svg#close"/></svg></button></div>
+        <div class="panel-title"><svg class="icon"><use href="./src/assets/icons.svg#sliders"/></svg><h2 id="controls-title">Controls</h2><button type="button" class="icon-button live-only" id="close-controls" aria-label="Close controls"><svg class="icon"><use href="./src/assets/icons.svg#close"/></svg></button></div>
         <div class="control-body">
           <fieldset class="pitch-control">
             <legend>Pitch mode</legend>
@@ -68,13 +68,13 @@
               <label title="C major pentatonic scale"><input type="radio" name="pitch" value="pentatonic" aria-label="Pentatonic scale"><span>Pentatonic</span></label>
             </div>
           </fieldset>
-          <div class="skeleton-row"><label for="skeleton"><svg class="icon"><use href="./assets/icons.svg#nodes"/></svg>Hand skeleton</label><kbd>H</kbd><input id="skeleton" type="checkbox" role="switch" checked></div>
+          <div class="skeleton-row"><label for="skeleton"><svg class="icon"><use href="./src/assets/icons.svg#nodes"/></svg>Hand skeleton</label><kbd>H</kbd><input id="skeleton" type="checkbox" role="switch" checked></div>
           <div class="string-actions">
-            <button type="button" id="undo" disabled><svg class="icon"><use href="./assets/icons.svg#undo"/></svg>Undo last string<kbd>Z</kbd></button>
-            <button type="button" id="clear" disabled><svg class="icon"><use href="./assets/icons.svg#trash"/></svg>Clear all strings<kbd>C</kbd></button>
+            <button type="button" id="undo" disabled><svg class="icon"><use href="./src/assets/icons.svg#undo"/></svg>Undo last string<kbd>Z</kbd></button>
+            <button type="button" id="clear" disabled><svg class="icon"><use href="./src/assets/icons.svg#trash"/></svg>Clear all strings<kbd>C</kbd></button>
           </div>
           <div class="output">
-            <div class="output-heading"><span><svg class="icon"><use href="./assets/icons.svg#volume"/></svg>Audio output</span><span id="audio-status">Idle</span></div>
+            <div class="output-heading"><span><svg class="icon"><use href="./src/assets/icons.svg#volume"/></svg>Audio output</span><span id="audio-status">Idle</span></div>
             <canvas id="scope" aria-label="Audio output waveform"></canvas>
             <div class="note-row"><span>Last note</span><output id="last-note">—</output></div>
             <button type="button" id="resume-audio" class="stage-action" hidden>Enable audio</button>
@@ -84,14 +84,14 @@
     </div>
 
     <section class="guide" aria-labelledby="guide-title">
-      <div class="guide-heading"><h2 id="guide-title"><svg class="icon"><use href="./assets/icons.svg#book"/></svg>Gesture guide</h2><button type="button" id="guide-toggle" aria-controls="guide-cards" aria-expanded="true"><span>Hide guide</span><svg class="icon"><use href="./assets/icons.svg#chevron"/></svg></button></div>
+      <div class="guide-heading"><h2 id="guide-title"><svg class="icon"><use href="./src/assets/icons.svg#book"/></svg>Gesture guide</h2><button type="button" id="guide-toggle" aria-controls="guide-cards" aria-expanded="true"><span>Hide guide</span><svg class="icon"><use href="./src/assets/icons.svg#chevron"/></svg></button></div>
       <div class="guide-cards" id="guide-cards">
-        <article><div class="gesture-icon"><svg><use href="./assets/gestures.svg#create"/></svg></div><div><h3>Create a string</h3><p>Pinch with both hands, stretch apart, then release.</p></div></article>
-        <article><div class="gesture-icon"><svg><use href="./assets/gestures.svg#tune"/></svg></div><div><h3>Move &amp; tune</h3><p>Pinch an endpoint and drag it to change the pitch.</p></div></article>
-        <article><div class="gesture-icon"><svg><use href="./assets/gestures.svg#strum"/></svg></div><div><h3>Pluck &amp; strum</h3><p>Swipe one or more fingers across a string to play.</p></div></article>
+        <article><div class="gesture-icon"><svg><use href="./src/assets/gestures.svg#create"/></svg></div><div><h3>Create a string</h3><p>Pinch with both hands, stretch apart, then release.</p></div></article>
+        <article><div class="gesture-icon"><svg><use href="./src/assets/gestures.svg#tune"/></svg></div><div><h3>Move &amp; tune</h3><p>Pinch an endpoint and drag it to change the pitch.</p></div></article>
+        <article><div class="gesture-icon"><svg><use href="./src/assets/gestures.svg#strum"/></svg></div><div><h3>Pluck &amp; strum</h3><p>Swipe one or more fingers across a string to play.</p></div></article>
       </div>
     </section>
-    <div class="privacy-line"><svg class="icon"><use href="./assets/icons.svg#shield"/></svg>Your camera feed stays on this device.</div>
+    <div class="privacy-line"><svg class="icon"><use href="./src/assets/icons.svg#shield"/></svg>Your camera feed stays on this device.</div>
   </main>
   <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   <noscript>Enable JavaScript to play AirStrings.</noscript>

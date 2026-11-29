@@ -1,5 +1,5 @@
 // Imported lazily in a worker, or on the UI thread when worker WebGL is unavailable.
-const vendor = new URL("../vendor/mediapipe/", import.meta.url);
+const vendor = new URL("./vendor/mediapipe/", import.meta.url);
 
 function softwareGraphics(onWorker) {
   const canvas = onWorker ? new OffscreenCanvas(1, 1) : document.createElement("canvas");

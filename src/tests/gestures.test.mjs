@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { HandHistory, prepareDisplayPose, projectPoint } from "../src/handTracker.js";
-import { StringEngine, intersection } from "../src/stringEngine.js";
-import { noteName, pitchForLength } from "../src/audioEngine.js";
+import { HandHistory, prepareDisplayPose, projectPoint } from "../handTracker.js";
+import { StringEngine, intersection } from "../stringEngine.js";
+import { noteName, pitchForLength } from "../audioEngine.js";
 
 const p = (x, y) => ({ x, y });
 const hand = (id, x, y, pinched = true, fingers = []) => ({ id, pinch: p(x, y), pinched, fingers });

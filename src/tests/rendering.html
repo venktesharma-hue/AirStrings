@@ -6,8 +6,8 @@
 <canvas id="scene" aria-label="Generated camera image and six strings"></canvas>
 <p id="result" role="status">Checking the displayed pixels…</p>
 <script type="module">
-  import { InstrumentRenderer, StringEngine } from "../src/stringEngine.js";
-  import { projectPoint } from "../src/handTracker.js";
+  import { InstrumentRenderer, StringEngine } from "../stringEngine.js";
+  import { projectPoint } from "../handTracker.js";
 
   const scene = document.querySelector("#scene"), result = document.querySelector("#result");
   const renderer = new InstrumentRenderer(scene);
