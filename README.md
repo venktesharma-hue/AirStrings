@@ -88,16 +88,6 @@ The tests cover early pinch releases, tracking loss, fast strums, tuning during 
 
 </details>
 
-## Deploy to GitHub Pages
-
-The live AirStrings site publishes from the root of the `gh-pages` branch. To release an update, merge the changes from `main` into `gh-pages` and push that branch. To publish your own fork directly from `main`, use the settings below.
-
-1. Open **Settings → Pages** in your copy of this repository.
-2. Select **Deploy from a branch**, choose **main** and **/(root)**, then select **Save**.
-3. After deployment, select **Visit site** to open the instrument over HTTPS.
-
-GitHub Pages serves the files directly. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
 ## Troubleshooting
 
 - **Camera blocked or busy.** Allow the camera in the browser’s site settings, close any app holding the device, and choose **Retry Camera & Audio**. You can also play the pointer demo.
